@@ -42,9 +42,18 @@ logger = logging.getLogger("main")
 
 def run_source():
     """Module 2: 소싱 크롤러 실행."""
+    from modules.sheets import SheetsClient
+    from modules.sourcing import run_sourcing
+
     logger.info("=== 소싱 시작 ===")
-    # TODO: Module 2 구현 후 활성화
-    logger.info("소싱 모듈 미구현 — 스킵")
+    try:
+        client = SheetsClient()
+        client.connect()
+        client.init_sheets()
+        run_sourcing(sheets_client=client)
+    except Exception:
+        logger.warning("Sheets 연결 실패 — 시트 저장 없이 소싱만 실행합니다.")
+        run_sourcing(sheets_client=None)
 
 
 def run_email():
