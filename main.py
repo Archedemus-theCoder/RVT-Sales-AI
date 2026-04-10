@@ -58,16 +58,35 @@ def run_source():
 
 def run_email():
     """Module 3: 콜드메일 발송."""
+    from modules.sheets import SheetsClient
+    from modules.mailer import GmailClient, run_cold_emails
+
     logger.info("=== 콜드메일 발송 시작 ===")
-    # TODO: Module 3 구현 후 활성화
-    logger.info("메일 발송 모듈 미구현 — 스킵")
+    client = SheetsClient()
+    client.connect()
+    client.init_sheets()
+
+    gmail = GmailClient()
+    gmail.authenticate()
+
+    run_cold_emails(sheets_client=client, gmail_client=gmail)
 
 
 def run_check():
     """Module 4: 수신 감지 + 반자동 응답."""
+    from modules.sheets import SheetsClient
+    from modules.mailer import GmailClient
+    from modules.listener import run_reply_check
+
     logger.info("=== 수신 메일 체크 시작 ===")
-    # TODO: Module 4 구현 후 활성화
-    logger.info("수신 감지 모듈 미구현 — 스킵")
+    client = SheetsClient()
+    client.connect()
+    client.init_sheets()
+
+    gmail = GmailClient()
+    gmail.authenticate()
+
+    run_reply_check(sheets_client=client, gmail_client=gmail)
 
 
 def run_setup():
